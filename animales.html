@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Animales — Guaraní (Bolivia)</title>
+  <style>
+    :root{--accent:#0b120d;--bg:#f7fff7}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;line-height:1.4;background:var(--bg);color:#073642;padding:18px}
+    header{display:flex;align-items:center;gap:12px}
+    h1{margin:0;font-size:1.6rem}
+    p.lead{margin:6px 0 18px;color:#065f46}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .card{background:white;border-radius:14px;box-shadow:0 6px 18px rgba(2,6,23,0.06);padding:14px;display:flex;flex-direction:column;align-items:center;text-align:center}
+    .figure{width:120px;height:120px;display:flex;align-items:center;justify-content:center}
+    .name-es{font-weight:700;margin-top:8px}
+    .name-gn{font-size:1.05rem;color:var(--accent);margin-bottom:8px}
+    button.play{background:var(--accent);color:white;border:none;padding:8px 12px;border-radius:10px;cursor:pointer}
+    small.hint{display:block;margin-top:8px;color:#666}
+    footer{margin-top:20px;font-size:0.9rem;color:#555}
+    /* Responsive audio controls small */
+    audio{width:100%;margin-top:8px}
+  </style>
+</head>
+<body>
+  <header>
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <rect x="2" y="2" width="20" height="20" rx="6" fill="#fff"></rect>
+      <path d="M4 16c2-4 6-6 10-6s8 2 10 6" stroke="#030B06FF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div>
+      <h1>
+        
+        Animales — Guaraní (Bolivia) 
+
+      </h1>
+     
+    </div>
+  </header>
+
+  <main>
+    <section class="grid" aria-label="Lista de animales">
+
+      <!-- Card: Perro -->
+      <article class="card" id="perro">
+        <div class="figure" aria-hidden>
+          <!-- simple dog SVG -->
+          <svg viewBox="0 0 64 64" width="100" height="100">
+            <ellipse cx="36" cy="36" rx="18" ry="10" fill="#ffd166" />
+            <circle cx="22" cy="28" r="8" fill="#ffd166" />
+            <rect x="12" y="24" width="6" height="10" rx="2" fill="#f4a261"/>
+            <circle cx="38" cy="32" r="2" fill="#222"/>
+            <path d="M44 30c2 3 6 2 8 0" stroke="#e76f51" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+        <div class="name-es">Perro</div>
+        <div class="name-gn" lang="gn">Jagua</div>
+        <button class="play" data-audio="audio/jagua.mp3" aria-label="Reproducir audio Jagua">▶ Escuchar Guaraní</button>
+        <small class="hint">Pronunciación: Jagua</small>
+        <audio src="audio/jagua.mp3" preload="none"></audio>
+      </article>
+
+      <!-- Card: Gato -->
+      <article class="card" id="gato">
+        <div class="figure" aria-hidden>
+          <!-- cat SVG -->
+          <svg viewBox="0 0 64 64" width="100" height="100">
+            <circle cx="32" cy="30" r="14" fill="#c084fc"/>
+            <path d="M18 20 L14 12 L22 18 Z" fill="#a78bfa"/>
+            <path d="M46 20 L50 12 L42 18 Z" fill="#a78bfa"/>
+            <circle cx="26" cy="30" r="2" fill="#111"/>
+            <circle cx="38" cy="30" r="2" fill="#111"/>
+            <path d="M26 38 Q32 42 38 38" stroke="#6b21a8" stroke-width="1.6" fill="none"/>
+          </svg>
+        </div>
+        <div class="name-es">Gato</div>
+        <div class="name-gn" lang="gn">Mbarakaja</div>
+        <button class="play" data-audio="audio/mbarakaja.mp3" aria-label="Reproducir audio Mbarakaja">▶ Escuchar Guaraní</button>
+        <small class="hint">Pronunciación: mbarakaja</small>
+        <audio src="audio/mbarakaja.mp3" preload="none"></audio>
+      </article>
+
+      <!-- Card: Vaca -->
+      <article class="card" id="vaca">
+        <div class="figure" aria-hidden>
+          <!-- cow SVG -->
+          <svg viewBox="0 0 64 64" width="100" height="100">
+            <rect x="12" y="28" width="40" height="18" rx="6" fill="#e9c46a"/>
+            <circle cx="22" cy="24" r="6" fill="#e76f51"/>
+            <circle cx="42" cy="24" r="6" fill="#e76f51"/>
+            <rect x="18" y="44" width="6" height="10" rx="2" fill="#bb5a3a"/>
+            <rect x="40" y="44" width="6" height="10" rx="2" fill="#bb5a3a"/>
+          </svg>
+        </div>
+        <div class="name-es">Vaca</div>
+        <div class="name-gn" lang="gn">Vaka</div>
+        <button class="play" data-audio="audio/vaka.mp3" aria-label="Reproducir audio Vaka">▶ Escuchar Guaraní</button>
+        <small class="hint">Pronunciación: vaka</small>
+        <audio src="audio/vaka.mp3" preload="none"></audio>
+      </article>
+
+      <!-- Card: Caballo -->
+      <article class="card" id="caballo">
+        <div class="figure" aria-hidden>
+          <!-- horse SVG -->
+          <svg viewBox="0 0 64 64" width="100" height="100">
+            <path d="M12 40 Q24 20 44 26 Q52 30 56 36 Q54 38 50 40 Q44 44 36 42 Q28 40 20 44 Z" fill="#f4a261"/>
+            <rect x="18" y="44" width="6" height="10" rx="2" fill="#c05621"/>
+            <rect x="40" y="44" width="6" height="10" rx="2" fill="#c05621"/>
+          </svg>
+        </div>
+        <div class="name-es">Caballo</div>
+        <div class="name-gn" lang="gn">Kavaju</div>
+        <button class="play" data-audio="audio/kavaju.mp3" aria-label="Reproducir audio Kavaju">▶ Escuchar Guaraní</button>
+        <small class="hint">Pronunciación: kavaju</small>
+        <audio src="audio/kavaju.mp3" preload="none"></audio>
+      </article>
+
+      <!-- Card: Gallina -->
+      <article class="card" id="gallina">
+        <div class="figure" aria-hidden>
+          <!-- chicken SVG -->
+          <svg viewBox="0 0 64 64" width="100" height="100">
+            <ellipse cx="34" cy="36" rx="16" ry="10" fill="#ffb4a2" />
+            <circle cx="22" cy="30" r="6" fill="#ffb4a2" />
+            <path d="M22 28 L18 24 L24 24 Z" fill="#ef476f"/>
+          </svg>
+        </div>
+        <div class="name-es">Gallina</div>
+        <div class="name-gn" lang="gn">Ryguasu</div>
+        <button class="play" data-audio="audio/ryguasu.mp3" aria-label="Reproducir audio Ryguasu">▶ Escuchar Guaraní</button>
+        <small class="hint">Pronunciación: ryguasu</small>
+        <audio src="audio/ryguasu.mp3" preload="none"></audio>
+      </article>
+
+      <!-- Card: Pájaro -->
+      <article class="card" id="pajaro">
+        <div class="figure" aria-hidden>
+          <!-- bird SVG -->
+          <svg viewBox="0 0 64 64" width="100" height="100">
+            <path d="M12 36 Q24 20 40 28 Q50 34 56 30" stroke="#06d6a0" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="36" cy="28" r="3" fill="#073642"/>
+          </svg>
+        </div>
+        <div class="name-es">Pájaro</div>
+        <div class="name-gn" lang="gn">Guyra</div>
+        <button class="play" data-audio="audio/guyra.mp3" aria-label="Reproducir audio Guyra">▶ Escuchar Guaraní</button>
+        <small class="hint">Pronunciación: guyra</small>
+        <audio src="audio/guyra.mp3" preload="none"></audio>
+      </article>
+
+      <!-- Card: Pez -->
+      <article class="card" id="pez">
+        <div class="figure" aria-hidden>
+          <!-- fish SVG -->
+          <svg viewBox="0 0 64 64" width="100" height="100">
+            <ellipse cx="34" cy="34" rx="18" ry="10" fill="#4ea8de"/>
+            <path d="M12 34 L4 28 L4 40 Z" fill="#2b6cb0"/>
+            <circle cx="42" cy="30" r="2" fill="#012a4a"/>
+          </svg>
+        </div>
+        <div class="name-es">Pez</div>
+        <div class="name-gn" lang="gn">Pira</div>
+        <button class="play" data-audio="audio/pira.mp3" aria-label="Reproducir audio Pira">▶ Escuchar Guaraní</button>
+        <small class="hint">Pronunciación: pira</small>
+        <audio src="audio/pira.mp3" preload="none"></audio>
+      </article>
+
+      <!-- Card: Conejo -->
+      <article class="card" id="conejo">
+        <div class="figure" aria-hidden>
+          <!-- rabbit SVG -->
+          <svg viewBox="0 0 64 64" width="100" height="100">
+            <ellipse cx="34" cy="36" rx="14" ry="10" fill="#ffd6a5"/>
+            <rect x="26" y="18" width="4" height="14" rx="2" fill="#ffd6a5" transform="rotate(-10 26 18)"/>
+            <rect x="36" y="16" width="4" height="16" rx="2" fill="#ffd6a5" transform="rotate(8 36 16)"/>
+            <circle cx="30" cy="36" r="2" fill="#111"/>
+          </svg>
+        </div>
+        <div class="name-es">Conejo</div>
+        <div class="name-gn" lang="gn">Apere'arusu</div>
+        <button class="play" data-audio="audio/aperearusu.mp3" aria-label="Reproducir audio Apere'arusu">▶ Escuchar Guaraní</button>
+        <small class="hint">Pronunciación: apere'arusu</small>
+        <audio src="audio/aperearusu.mp3" preload="none"></audio>
+      </article>
+
+    </section>
+
+    <footer>
+      Tutorial de guarani 
+    </footer>
+  </main>
+
+  <script>
+    // Play audio when button clicked; fallback to Web Speech API (gn) if audio missing
+    document.querySelectorAll('button.play').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        const audioEl = btn.parentElement.querySelector('audio');
+        if (audioEl && audioEl.src){
+          try{
+            // if file not loaded, set src and play
+            await audioEl.play();
+            return;
+          }catch(e){
+            // fallback to TTS
+          }
+        }
+        // Fallback: speak the guarani text
+        const gn = btn.parentElement.querySelector('.name-gn')?.textContent || '';
+        if ('speechSynthesis' in window){
+          const u = new SpeechSynthesisUtterance(gn);
+          u.lang = 'gn'; // request Guaraní; browser may or may not have voice
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(u);
+        } else {
+          alert('No hay audio disponible y el navegador no soporta síntesis de voz.');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

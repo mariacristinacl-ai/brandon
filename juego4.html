@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title> Examen de practica</title>
+<style>
+    body {
+        margin: 0;
+        font-family: "Comic Sans MS", sans-serif;
+        background: linear-gradient(45deg, #ff9ce6, #ffd36b, #9cffd1);
+        background-size: 400% 400%;
+        animation: fondo 10s ease infinite;
+        text-align: center;
+        padding: 20px;
+        color: #ffffff;
+    }
+
+    @keyframes fondo {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+
+    h1 {
+        font-size: 40px;
+        text-shadow: 3px 3px #00000050;
+    }
+
+    .card {
+        background: #ffffffcc;
+        color: #333;
+        width: 350px;
+        margin: auto;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 0 20px #00000060;
+        animation: aparecer 0.8s ease;
+        display: none;
+    }
+
+    @keyframes aparecer {
+        from { transform: scale(0.6); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    #emoji {
+        font-size: 100px;
+        margin: 10px 0;
+        animation: saltar 1.2s infinite;
+    }
+
+    @keyframes saltar {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0); }
+    }
+
+    button {
+        width: 100%;
+        padding: 15px;
+        margin: 8px 0;
+        border: none;
+        border-radius: 12px;
+        background: #ff7f50;
+        color: #fff;
+        font-size: 20px;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 4px 10px #00000040;
+    }
+
+    button:hover {
+        background: #ffa07a;
+        transform: scale(1.05);
+    }
+
+    #menu button {
+        width: 250px;
+    }
+
+    #resultado {
+        font-size: 26px;
+        margin-top: 15px;
+        font-weight: bold;
+    }
+
+    #volverMenu {
+        width: 200px;
+        background: red;
+    }
+
+    #contador {
+        font-size: 24px;
+        font-weight: bold;
+        margin-top: 10px;
+        color: #333;
+    }
+
+</style>
+</head>
+<body>
+
+<h1>🌟 ¡APRENDE GUARANÍ! 🌟</h1>
+
+<!-- MENÚ -->
+<div id="menu">
+    <button onclick="iniciarJuego()">INICIAR JUEGO</button>
+</div>
+
+<!-- TARJETA DEL JUEGO -->
+<div class="card" id="juegoCard">
+    <div id="emoji">🐶</div>
+    <p><strong>¿Cómo se dice en guaraní?</strong></p>
+
+    <div id="opciones"></div>
+
+    <p id="resultado"></p>
+
+    <!-- CONTADOR DE ACIERTOS / ERRORES -->
+    <p id="contador">✔️ Correctos: 0 | ❌ Incorrectos: 0</p>
+
+    <button id="volverMenu" onclick="volverMenu()">VOLVER AL MENÚ</button>
+</div>
+
+<!-- SONIDOS -->
+<audio id="correcto" src="https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3"></audio>
+<audio id="incorrecto" src="https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3"></audio>
+
+<script>
+/* PREGUNTAS (20) */
+const preguntas = [
+    { emoji: "🐶", palabra: "Jagua", opciones: ["Jagua", "Kure", "Mbopi"] },
+    { emoji: "🌽", palabra: "Avati", opciones: ["Yva", "Avati", "Ka'avo"] },
+    { emoji: "🌙", palabra: "Jasy", opciones: ["Jasy", "Kuarahy", "Tatá"] },
+    { emoji: "🐒", palabra: "Ka'i", opciones: ["Ka'i", "Jagua", "Guyra"] },
+    { emoji: "🍎", palabra: "Yva", opciones: ["Ka'avo", "Yva", "Mandi'o"] },
+
+    // +15 nuevas
+    { emoji: "🐦", palabra: "Guyra", opciones: ["Kure", "Guyra", "Mbói"] },
+    { emoji: "🐍", palabra: "Mbói", opciones: ["Mbói", "Jagua", "Karumbe"] },
+    { emoji: "🐢", palabra: "Karumbe", opciones: ["Yva", "Karumbe", "Mymba"] },
+    { emoji: "🔥", palabra: "Tatá", opciones: ["Tatá", "Jasy", "Ára"] },
+    { emoji: "☀️", palabra: "Kuarahy", opciones: ["Ka'i", "Kuarahy", "Avati"] },
+    { emoji: "🌧️", palabra: "Ama", opciones: ["Ama", "Yvytu", "Mba'e"] },
+    { emoji: "🍌", palabra: "Pakova", opciones: ["Pakova", "Yva", "Ka'avo"] },
+    { emoji: "🐷", palabra: "Kure", opciones: ["Kure", "Mbopi", "Jagua"] },
+    { emoji: "🦇", palabra: "Mbopi", opciones: ["Mbopi", "Ka'i", "Tatá"] },
+    { emoji: "⭐", palabra: "Mbyja", opciones: ["Mbyja", "Jasy", "Peteî"] },
+    { emoji: "👦", palabra: "Kunumi", opciones: ["Kunumi", "Kuarahy", "Anga"] },
+    { emoji: "👧", palabra: "Kuñataî", opciones: ["Kuñataî", "Jagua", "Ysy"] },
+    { emoji: "🐄", palabra: "Vaka", opciones: ["Vaka", "Mbói", "Karumbe"] },
+    { emoji: "🕷️", palabra: "Ñati'ũ", opciones: ["Jagua", "Ñati'ũ", "Guyra"] }
+];
+
+// Variables
+let index = 0;
+let correctos = 0;
+let incorrectos = 0;
+
+/* INICIAR */
+function iniciarJuego() {
+    document.getElementById("menu").style.display = "none";
+    document.getElementById("juegoCard").style.display = "block";
+
+    correctos = 0;
+    incorrectos = 0;
+    actualizarContador();
+
+    index = 0;
+    cargarPregunta();
+}
+
+/* VOLVER AL MENÚ */
+function volverMenu() {
+    document.getElementById("menu").style.display = "block";
+    document.getElementById("juegoCard").style.display = "none";
+    document.getElementById("resultado").textContent = "";
+}
+
+/* CARGAR PREGUNTA */
+function cargarPregunta() {
+    const p = preguntas[index];
+    document.getElementById("emoji").textContent = p.emoji;
+
+    const opcionesDiv = document.getElementById("opciones");
+    opcionesDiv.innerHTML = "";
+    document.getElementById("resultado").textContent = "";
+
+    const mezclado = p.opciones.sort(() => Math.random() - 0.5);
+
+    mezclado.forEach(op => {
+        const btn = document.createElement("button");
+        btn.textContent = op;
+        btn.onclick = () => verificar(op);
+        opcionesDiv.appendChild(btn);
+    });
+}
+
+/* VERIFICAR RESPUESTA */
+function verificar(opcion) {
+    const correctoSonido = document.getElementById("correcto");
+    const incorrectoSonido = document.getElementById("incorrecto");
+
+    if (opcion === preguntas[index].palabra) {
+        correctoSonido.play();
+        correctos++;
+        mostrarResultado("¡Correcto! 🥳✨", "green");
+    } else {
+        incorrectoSonido.play();
+        incorrectos++;
+        mostrarResultado("Incorrecto 😢", "red");
+    }
+
+    actualizarContador();
+
+    setTimeout(() => {
+        index = (index + 1) % preguntas.length;
+        cargarPregunta();
+    }, 1500);
+}
+
+/* ACTUALIZAR CONTADOR */
+function actualizarContador() {
+    document.getElementById("contador").textContent =
+        `✔️ Correctos: ${correctos} | ❌ Incorrectos: ${incorrectos}`;
+}
+
+function mostrarResultado(texto, color) {
+    const res = document.getElementById("resultado");
+    res.textContent = texto;
+    res.style.color = color;
+}
+
+</script>
+
+</body>
+</html>

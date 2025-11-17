@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto y Ubicación</title>
+
+<style>
+  :root {
+    --color-bg-dark: #070014;
+    --color-primary-blue: #235b77;
+    --color-secondary-lila: #b97af5;
+    --color-text-light: #e0faff;
+    --color-neon-success: #00ff99;
+    --color-input-bg: rgba(255, 255, 255, 0.05);
+  }
+
+  body {
+    font-family: 'Electrolize', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 50px;
+    background-image: url('bienvnds-15.gif'); 
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+  }
+
+  a.back {
+    display: inline-block;
+    margin: 2rem 1rem 0;
+    color: var(--color-secondary-lila);
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: color 0.3s, transform 0.2s, text-shadow 0.3s;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 4px;
+  }
+
+  a.back:hover {
+    color: var(--color-primary-blue);
+    transform: translateX(-5px);
+    text-shadow: 0 0 8px var(--color-primary-blue);
+  }
+
+  section {
+    width: 90%;
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 2rem;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+  }
+
+  section#contacto {
+    background: rgba(40, 0, 80, 0.4);
+    border: 1px solid var(--color-secondary-lila);
+    box-shadow: 0 0 30px rgba(185, 122, 245, 0.3);
+  }
+
+  section#contacto h2 {
+    font-family: 'Orbitron', sans-serif;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--color-primary-blue);
+    text-shadow: 0 0 10px var(--color-primary-blue);
+    letter-spacing: 1px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  input, select {
+    padding: 1rem;
+    margin: 0.7rem 0;
+    border-radius: 10px;
+    border: 1px solid var(--color-secondary-lila);
+    background: var(--color-input-bg);
+    color: var(--color-text-light);
+    font-size: 1rem;
+    transition: all 0.3s;
+  }
+
+  ::placeholder {
+    color: rgba(224, 250, 255, 0.6);
+  }
+
+  input:focus, select:focus {
+    border-color: var(--color-primary-blue);
+    box-shadow: 0 0 10px var(--color-primary-blue), 0 0 5px var(--color-secondary-lila);
+    background: rgba(0, 170, 255, 0.05);
+    outline: none;
+  }
+
+  button.submit-btn {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    font-size: 1.1rem;
+    background: var(--color-secondary-lila);
+    color: var(--color-bg-dark);
+    border: 2px solid var(--color-secondary-lila);
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: 'Orbitron', sans-serif;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    text-transform: uppercase;
+  }
+
+  button.submit-btn:hover {
+    background: var(--color-primary-blue);
+    color: var(--color-bg-dark);
+    border-color: var(--color-primary-blue);
+    transform: scale(1.02);
+    box-shadow: 0 0 20px var(--color-primary-blue);
+  }
+
+  #mensaje-exito {
+    text-align: center;
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--color-neon-success);
+    color: var(--color-bg-dark);
+    border-radius: 10px;
+    font-weight: bold;
+    font-family: 'Orbitron', sans-serif;
+    box-shadow: 0 0 15px var(--color-neon-success);
+    display: none;
+  }
+
+  section#info-contacto {
+    text-align: center;
+    background: rgba(30, 0, 60, 0.5);
+    border: 1px solid var(--color-secondary-lila);
+    box-shadow: 0 0 20px rgba(185, 122, 245, 0.3);
+  }
+
+  section#info-contacto h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--color-secondary-lila);
+    margin-bottom: 1rem;
+    text-shadow: 0 0 8px var(--color-secondary-lila);
+  }
+
+  section#info-contacto p {
+    margin: 0.5rem 0;
+    font-size: 1.1rem;
+  }
+
+  section#ubicacion {
+    text-align: center;
+    background: rgba(20, 0, 50, 0.5);
+    border: 1px solid var(--color-secondary-lila);
+    box-shadow: 0 0 25px rgba(185, 122, 245, 0.3);
+  }
+
+  section#ubicacion h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--color-secondary-lila);
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 8px var(--color-secondary-lila);
+  }
+
+  section#ubicacion iframe {
+    width: 100%;
+    height: 450px;
+    border: 3px solid var(--color-primary-blue);
+    border-radius: 20px;
+    box-shadow: 0 0 25px var(--color-primary-blue), 0 0 5px var(--color-secondary-lila);
+    transition: box-shadow 0.3s;
+  }
+
+  section#ubicacion iframe:hover {
+    box-shadow: 0 0 35px var(--color-primary-blue), 0 0 15px var(--color-secondary-lila);
+  }
+
+  @media (max-width: 600px) {
+    section {
+      padding: 1.5rem;
+    }
+    section#ubicacion iframe {
+      height: 300px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<a href="index.html" class="back">← Volver al Sistema Central</a>
+
+
+<!-- DATOS DE CONTACTO -->
+<section id="info-contacto">
+  <h3>Datos de Contacto Directo</h3>
+  <p>📞 <strong>Teléfono:</strong> +591 62095406</p>
+  <p>📍 <strong>Ubicación:</strong> Av. en el Barrio Villa Gladys de Santa Cruz de la Sierra, cerca de la Av. Transcontinental y la Av. 16 de Agosto.</p>
+  <p>✉️ <strong>Correo:</strong> be394048@gmail.com</p>
+</section>
+
+<!-- UBICACIÓN -->
+<section id="ubicacion">
+  <h2>Coordenadas de la Base</h2>
+  <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d58638.61762999369!2d-63.18250264125715!3d-17.78662840497261!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1a91c5e276a91%3A0x476123456789abcd!2sSanta%20Cruz%20de%20la%20Sierra%2C%20Bolivia!5e0!3m2!1ses!2ses!4v1699999999999!5m2!1ses!2ses" 
+    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</section>
+
+<script>
+const form = document.getElementById('formRegistro');
+const mensaje = document.getElementById('mensaje-exito');
+
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  // Obtener valores del formulario
+  const nombre = form.querySelector('input[type="text"]').value;
+  const email = form.querySelector('input[type="email"]').value;
+  const nivel = form.querySelector('select').value;
+
+  // Crear mensaje para WhatsApp
+  const mensajeWhats = `🚀 Nuevo registro de Protocolo:\n\nNombre: ${nombre}\nCorreo: ${email}\nNivel: ${nivel}`;
+
+  // Tu número de WhatsApp (Bolivia)
+  const numero = "59162095406";
+
+  // Abrir WhatsApp Web o app móvil
+  window.open(`https://wa.me/${numero}?text=${encodeURIComponent(mensajeWhats)}`, '_blank');
+
+  // Mostrar mensaje de éxito en pantalla
+  mensaje.style.display = 'block';
+  setTimeout(() => { 
+    form.reset(); 
+    mensaje.style.display = 'none';
+  }, 3000);
+});
+</script>
+
+</body>
+</html>

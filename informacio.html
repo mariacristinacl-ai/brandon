@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guaraní Boliviano - Información</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  /* Variables para el esquema de color Lila Galáctico */
+  :root {
+    --color-bg-dark: #0f0814; /* Fondo Oscuro Profundo */
+    --color-primary-lila: #b272ee; /* Azul Violeta Intenso */
+    --color-secondary-magenta: #ec77ec; /* Magenta Neón (LED) */
+    --color-text-light: #e0e0e0; /* Texto Claro */
+    --color-glow: rgba(231, 106, 231, 0.6); /* Brillo Neón */
+  }
+
+  /* Estilos Generales y Tipografía Galáctica */
+  body {
+    font-family: 'Orbitron', sans-serif; /* Fuente Moderna/Futurista */
+    margin: 0;
+    padding: 0;
+    background: var(--color-bg-dark);
+    color: var(--color-text-light);
+    scroll-behavior: smooth;
+    transition: background 0.5s ease;
+  }
+
+  header {
+    background: radial-gradient(circle at top left, var(--color-primary-lila) 0%, var(--color-bg-dark) 80%);
+    color: white;
+    text-align: center;
+    padding: 4rem 1rem;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 4px solid var(--color-secondary-magenta); /* Borde LED */
+  }
+
+  header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    margin: 0;
+    text-shadow: 0 0 10px var(--color-secondary-magenta), 0 0 20px var(--color-primary-lila); /* Efecto Neón */
+    letter-spacing: 3px;
+    animation: pulseGlow 2s infinite alternate; /* Animación de pulso */
+  }
+
+  header p {
+    font-family: 'Share Tech Mono', monospace; /* Fuente Monospacio/Código */
+    font-size: 1.2rem;
+    margin-top: 1rem;
+    color: var(--color-secondary-magenta);
+  }
+
+  /* Keyframe para el pulso del título */
+  @keyframes pulseGlow {
+    from { text-shadow: 0 0 8px var(--color-secondary-magenta), 0 0 15px var(--color-primary-lila); }
+    to { text-shadow: 0 0 12px var(--color-secondary-magenta), 0 0 25px var(--color-primary-lila); }
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: -60px auto 3rem;
+    padding: 0 1.5rem;
+  }
+
+  /* Estilo de la Tarjeta Galáctica */
+  .card {
+    background: rgba(40, 0, 80, 0.3); /* Fondo semitransparente oscuro lila */
+    backdrop-filter: blur(5px); /* Efecto de cristal esmerilado */
+    border: 1px solid var(--color-primary-lila);
+    padding: 2.5rem;
+    margin: 2.5rem 0;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(138, 43, 226, 0.4); /* Sombra de brillo lila */
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 0.9s cubic-bezier(0.19, 1, 0.22, 1); /* Transición más suave */
+    position: relative;
+    overflow: hidden; /* Para contener los detalles del borde */
+  }
+
+  .card:hover {
+    box-shadow: 0 0 40px var(--color-secondary-magenta), 0 0 80px var(--color-primary-lila); /* Brillo más intenso al pasar el ratón */
+  }
+
+  .card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Imagen con efecto holográfico */
+  .card img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%; /* Hacemos la imagen redonda (más moderna) */
+    object-fit: cover;
+    border: 3px solid var(--color-secondary-magenta);
+    box-shadow: 0 0 15px var(--color-secondary-magenta);
+    transition: transform 0.4s, box-shadow 0.4s;
+  }
+
+  .card img:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 0 25px var(--color-secondary-magenta), 0 0 50px var(--color-primary-lila);
+  }
+
+  .card div {
+    flex: 1;
+  }
+
+  /* Títulos de sección estilo LED */
+  .card h2 {
+    font-family: 'Orbitron', sans-serif;
+    margin-top: 0;
+    color: var(--color-secondary-magenta);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 5px var(--color-secondary-magenta);
+    position: relative;
+  }
+
+  .card h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background: var(--color-primary-lila);
+    box-shadow: 0 0 8px var(--color-primary-lila);
+    border-radius: 2px;
+    margin-top: 8px;
+  }
+
+  .card p {
+    font-family: 'Share Tech Mono', monospace;
+    line-height: 1.8;
+    font-size: 1.05rem;
+    color: var(--color-text-light);
+  }
+
+  /* Botón de regreso futurista */
+  a.back {
+    display: block;
+    margin: 3rem auto;
+    width: 250px;
+    padding: 1rem;
+    background: var(--color-primary-lila);
+    color: var(--color-bg-dark);
+    text-decoration: none;
+    font-weight: bold;
+    font-family: 'Orbitron', sans-serif;
+    border-radius: 15px;
+    text-align: center;
+    border: 2px solid var(--color-secondary-magenta);
+    box-shadow: 0 0 10px var(--color-secondary-magenta);
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    letter-spacing: 1px;
+  }
+
+  a.back:hover {
+    background: var(--color-secondary-magenta);
+    color: var(--color-bg-dark);
+    transform: scale(1.08);
+    box-shadow: 0 0 20px var(--color-secondary-magenta), 0 0 30px var(--color-primary-lila);
+  }
+
+  /* Adaptación para dispositivos móviles (diseño responsivo) */
+  @media(max-width: 800px) {
+    .card {
+      flex-direction: column;
+      text-align: center;
+      padding: 1.5rem;
+      gap: 1.5rem;
+    }
+    .card img {
+      width: 150px;
+      height: 150px;
+    }
+    header h1 {
+      font-size: 2.5rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Tutorial Guaraní Boliviano</h1>
+  <p>Aprende, descubre y valora nuestra lengua ancestral...</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <img src="https://th.bing.com/th/id/OIP.Nu7v8iw8NoIXScsNO9qeiQHaE8?w=262&h=180&c=7&r=0&o=7&pid=1.7&rm=3" alt="Objetivo">
+    <div>
+      <h2>// Objetivo del tutorial</h2>
+      <p>la misión del tutorial de guaraní boliviano es facilitar el aprendizaje y la preservación de esta lengua, ofreciendo contenidos accesibles que ayuden a comprender, practicar y valorar el guaraní como parte importante del patrimonio cultural de Bolivia.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://th.bing.com/th/id/OIP.DEzYEhljMZoUZNVPAbKStgHaE8?w=265&h=180&c=7&r=0&o=7&pid=1.7&rm=3" alt="Misión">
+    <div>
+      <h2>// Misión [Protocolo de Enseñanza]</h2>
+      <p>Enseñar el Guaraní boliviano de manera práctica, lúdica y significativa, a través de tutoriales, ejercicios y actividades interactivas, promoviendo el respeto por las raíces culturales y fomentando el amor por la lengua ancestral desde la escuela y la comunidad.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://th.bing.com/th/id/OIP.WN9EMLQvn4un_R8sZ4v1JwAAAA?w=155&h=143&c=7&r=0&o=7&pid=1.7&rm=3" alt="Visión">
+    <div>
+      <h2>// Visión [Futuro Habilitado]</h2>
+      <p>Ser un proyecto educativo de referencia en la enseñanza del Guaraní boliviano, donde los niños y usuarios aprendan el idioma de manera natural, valoren su herencia cultural y crezcan como ciudadanos capaces de transmitir este conocimiento a futuras generaciones.</p>
+    </div>
+  </div>
+
+  <a href="index.html" class="back">← Acceder al Menu Principal //</a>
+</div>
+
+<script>
+  // Animación al hacer scroll
+  const cards = document.querySelectorAll('.card');
+  function revealCards() {
+    // El punto de activación es más arriba para una mejor sensación galáctica
+    const triggerBottom = window.innerHeight / 1.15;
+    cards.forEach(card => {
+      const cardTop = card.getBoundingClientRect().top;
+      if(cardTop < triggerBottom) {
+        card.classList.add('visible');
+      } else {
+        // Opcional: Desaparecer al scroll up para un efecto más dinámico
+        // card.classList.remove('visible'); 
+      }
+    });
+  }
+  
+  // Ejecutar la función al cargar y al hacer scroll
+  window.addEventListener('scroll', revealCards);
+  window.addEventListener('load', revealCards);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ColoreS</title>
+  <style>
+    /* ===== ESTILO GENERAL ===== */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url('https://th.bing.com/th/id/OIP.oVHuWp2AfYDnx6YfRbNCHAHaE8?w=242&h=182&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      text-align: center;
+      padding: 20px;
+      font-size: 3em;
+      text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff;
+    }
+
+    /* ===== MENU ===== */
+    .menu {
+      display: flex;
+      justify-content: center;
+      background: rgba(0,0,0,0.7);
+      padding: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .menu a {
+      color: #00f0ff;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    .menu a:hover {
+      color: #ff00ff;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      max-width: 1400px;
+      margin: auto;
+    }
+
+    .color-card {
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 0 15px #00f0ff;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .color-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px #ff00ff;
+    }
+
+    .color-card img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      border: 3px solid #00f0ff;
+    }
+
+    .color-name {
+      font-size: 1.5em;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .color-guarani {
+      font-size: 1.2em;
+      margin-bottom: 10px;
+      color: #00ffea;
+    }
+
+    /* ===== EFECTO DE LUCES LED ===== */
+    .led {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .led span {
+      position: absolute;
+      display: block;
+      width: 5px;
+      height: 5px;
+      background: #00f0ff;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: blink 3s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.5); }
+    }
+  </style>
+</head>
+<body>
+  <div class="led" id="ledContainer"></div>
+
+  <div class="menu">
+    <a href="#">Inicio</a>
+    <a href="#">Colores</a>
+    <a href="#">Acerca de</a>
+  </div>
+
+  <h1>Colores en Guaraní Boliviano</h1>
+
+  <div class="container">
+    <!-- Colores existentes (ejemplo: rojo, azul, verde...) -->
+    <div class="color-card">
+      <img src="https://th.bing.com/th/id/OIP.VJLWjH-3Qa8307gGUHri3wHaHb?w=179&h=180&c=7&r=0&o=7&pid=1.7&rm=3" alt="Rojo">
+      <div class="color-name">Rojo</div>
+      <div class="color-guarani">pytã</div>
+    </div>
+    <div class="color-card">
+      <img src="https://th.bing.com/th/id/OIP.XnmVPGpc0Quzffp-0hBSpAHaHa?w=202&h=202&c=7&r=0&o=7&pid=1.7&rm=3" alt="Azul">
+      <div class="color-name">Azul</div>
+      <div class="color-guarani">hovy</div>
+    </div>
+    <div class="color-card">
+      <img src="https://th.bing.com/th/id/OIP.ihuEZiO3zXv-gxlqIYbHDAHaHa?w=186&h=186&c=7&r=0&o=7&pid=1.7&rm=3" alt="Verde">
+      <div class="color-name">Verde</div>
+      <div class="color-guarani">hovyũ</div>
+    </div>
+    <div class="color-card">
+      <img src="https://th.bing.com/th/id/OIP.JrQjjGX0-z99j-Nmrxc7WAHaHa?w=184&h=184&c=7&r=0&o=7&pid=1.7&rm=3" alt="Amarillo">
+      <div class="color-name">Amarillo</div>
+      <div class="color-guarani">sa'ju</div>
+    </div>
+    <!-- 15 nuevos colores -->
+    <div class="color-card">
+      <img src="https://th.bing.com/th/id/OIP.9hyEQuoVUyn_JR-XBmblbAHaE8?w=252&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1" alt="Negro">
+      <div class="color-name">Negro</div>
+      <div class="color-guarani">hũ</div>
+    </div>
+    <div class="color-card">
+      <img src="https://th.bing.com/th/id/OIP.JBXqGQwK7lru3wcn_TvWCAHaEh?w=281&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1" alt="Blanco">
+      <div class="color-name">Blanco</div>
+      <div class="color-guarani">sa’y</div>
+    </div>
+    <div class="color-card">
+      <img src="https://th.bing.com/th/id/OIP.w1P8S3Xevmtu4_2jwyoONAHaEK?w=376&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1" alt="Rojo">
+      <div class="color-name">Rojo</div>
+      <div class="color-guarani">pytã</div>
+    </div>
+    <div class="color-card">
+      <img src="https://th.bing.com/th/id/OIP.CiwgGdqC_7qvfoLd6MiXqQHaE8?w=285&h=190&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1" alt="Naranja">
+      <div class="color-name">Naranja</div>
+      <div class="color-guarani">pytãyjú</div>
+    </div>
+    <div class="color-card">
+      <img src="https://th.bing.com/th/id/OIP.IlhOUE0MNnFLpAZXJNp9KwHaE8?w=248&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1" alt="Rosa">
+      <div class="color-name">Rosa</div>
+      <div class="color-guarani">pytãngy</div>
+    </div>
+    <div class="color-card">
+      <img src="https://th.bing.com/th/id/OIP.3OpNG2629QYRkNiuTKLUCQHaJQ?w=138&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1" alt="Marrón">
+      <div class="color-name">Marrón</div>
+      <div class="color-guarani">hũsa’y</div>
+    </div>
+    <div class="color-card">
+      <img src="https://th.bing.com/th/id/OIP.r2Qwpt3tfWtXWOaPGm6N7wHaEo?w=277&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1" alt="Gris">
+      <div class="color-name">Gris</div>
+      <div class="color-guarani">hũsa’y’i</div>
+    </div>
+    <div class="color-card">
+      <img src="https://th.bing.com/th/id/OIP.3GnJwi4stucGcH-9yzAazwHaD7?w=307&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1" alt="Violeta">
+      <div class="color-name">Violeta</div>
+      <div class="color-guarani">pytã hovy</div>
+    </div>
+    <div class="color-card">
+      <img src="https://th.bing.com/th/id/OIP.tQASsL1VjN_emzKCQQ2UZQHaF_?w=217&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1" alt="Celeste">
+      <div class="color-name">Celeste</div>
+      <div class="color-guarani">hovy claro</div>
+    </div>
+    <div class="color-card">
+      <img src="https://th.bing.com/th/id/OIP.nx5buB5YaowX1qTWzD2qCAHaEK?w=313&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1" alt="Turquesa">
+      <div class="color-name">Turquesa</div>
+      <div class="color-guarani">hovy aguamarina</div>
+    </div>
+    <div class="color-card">
+      <img src="https://th.bing.com/th/id/OIP.WobvktNR3l9bOIi_5hvuqQHaEc?w=266&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1" alt="Dorado">
+      <div class="color-name">Dorado</div>
+      <div class="color-guarani">sa’yju poty</div>
+    </div>
+    <div class="color-card">
+      <img src="https://th.bing.com/th/id/OIP.gPipSGSaFnDHgEpIMm3fCAHaFL?w=291&h=204&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1" alt="Plateado">
+      <div class="color-name">Plateado</div>
+      <div class="color-guarani">hũ sa’yju</div>
+    </div>
+  </div>
+
+  <script>
+    // Generar luces LED
+    const ledContainer = document.getElementById('ledContainer');
+    for(let i=0;i<100;i++){
+      const span = document.createElement('span');
+      span.style.top = Math.random() * 100 + '%';
+      span.style.left = Math.random() * 100 + '%';
+      span.style.animationDuration = 2 + Math.random()*3 + 's';
+      ledContainer.appendChild(span);
+    }
+  </script>
+</body>
+</html>

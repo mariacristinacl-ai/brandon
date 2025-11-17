@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Vocales Español - Guaraní</title>
+<style>
+body {
+    margin: 0;
+    font-family: "Comic Sans MS", sans-serif;
+    background: url('https://th.bing.com/th/id/OIP.ncZujhHa-na-XjL5LpSPxQHaHO?w=191&h=187&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 50px;
+    text-shadow: 3px 3px 6px #000;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 15px 25px;
+    margin: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #ff7f50cc;
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px #00000060;
+}
+
+button:hover {
+    background: #ffa07acc;
+    transform: scale(1.05);
+}
+
+.card {
+    background: rgba(0,0,0,0.6);
+    border-radius: 20px;
+    padding: 25px;
+    margin: 20px auto;
+    width: 400px;
+    box-shadow: 0 0 20px #00000060;
+}
+
+.vocal {
+    font-size: 100px;
+    margin: 10px 0;
+    color: #ffeb3b;
+}
+
+span {
+    font-size: 30px;
+}
+
+#menu, #vocalesCard {
+    display: none;
+}
+
+</style>
+</head>
+<body>
+
+<h1>🌟 Vocales Español - Guaraní 🌟</h1>
+
+<!-- MENÚ -->
+<div id="menu">
+    <button onclick="mostrarVocales()">Ver Vocales</button>
+</div>
+
+<!-- CARD DE VOCAL -->
+<div class="card" id="vocalesCard">
+    <div id="vocalContainer"></div>
+    <button onclick="volverMenu()">Volver al Menú</button>
+</div>
+
+<script>
+// Datos de las vocales
+const vocales = [
+    { espanol: "A", guarani: "Ã nasales" },
+    { espanol: "E", guarani: "Ẽ nasales" },
+    { espanol: "I", guarani: "Ĩ nasales" },
+    { espanol: "O", guarani: "Õ nasales" },
+    { espanol: "U", guarani: "Ũ nasales" }
+];
+
+// Mostrar menú al cargar
+document.getElementById("menu").style.display = "block";
+
+function mostrarVocales() {
+    document.getElementById("menu").style.display = "none";
+    const container = document.getElementById("vocalContainer");
+    container.innerHTML = "";
+
+    vocales.forEach(v => {
+        const div = document.createElement("div");
+        div.classList.add("card");
+        div.innerHTML = `
+            <div class="vocal">${v.espanol}</div>
+            <span>Español: ${v.espanol}</span><br>
+            <span>Guaraní: ${v.guarani}</span>
+        `;
+        container.appendChild(div);
+    });
+
+    document.getElementById("vocalesCard").style.display = "block";
+}
+
+function volverMenu() {
+    document.getElementById("vocalesCard").style.display = "none";
+    document.getElementById("menu").style.display = "block";
+}
+</script>
+
+</body>
+</html>

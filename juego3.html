@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Adivinanza</title>
+<style>
+    body {
+        background: #9fffa4;
+        font-family: "Comic Sans MS";
+        text-align: center;
+        padding: 20px;
+    }
+
+    h1 {
+        color: #0a6b17;
+        text-shadow: 2px 2px #ffffff80;
+        font-size: 40px;
+        margin-bottom: 10px;
+    }
+
+    .btn {
+        background: #ffb300;
+        color: white;
+        padding: 15px 35px;
+        font-size: 22px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        margin: 10px;
+        box-shadow: 0 0 12px #00000050;
+    }
+
+    .btn:hover {
+        background: #ffd34d;
+    }
+
+    .contenedor {
+        display: none;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 20px;
+        gap: 15px;
+    }
+
+    .emoji, .palabra {
+        background: #fff;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 0 10px #00000040;
+        width: 120px;
+        height: 120px;
+        font-size: 60px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        user-select: none;
+    }
+
+    .palabra {
+        font-size: 22px;
+        background: #ffd966;
+        font-weight: bold;
+        cursor: grab;
+    }
+
+    #mensaje {
+        margin-top: 20px;
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    #volverMenu {
+        display: none;
+        background: red;
+        font-size: 20px;
+        padding: 15px 30px;
+        border-radius: 10px;
+        border: none;
+        color: white;
+        margin-top: 20px;
+    }
+
+</style>
+</head>
+<body>
+
+<h1>🌟 Juego de Guaraní – Niveles 🌟</h1>
+
+<!-- MENÚ PRINCIPAL -->
+<div id="menu">
+    <h2>Selecciona un Nivel</h2>
+    <button class="btn" onclick="iniciarNivel(1)">Nivel 1</button>
+    <button class="btn" onclick="iniciarNivel(2)">Nivel 2</button>
+    <button class="btn" onclick="iniciarNivel(3)">Nivel 3</button>
+    <button class="btn" onclick="iniciarNivel(4)">Nivel 4</button>
+    <button class="btn" onclick="iniciarNivel(5)">Nivel 5</button>
+</div>
+
+<!-- JUEGO -->
+<div class="contenedor" id="contenedor"></div>
+
+<p id="mensaje"></p>
+
+<button id="volverMenu" onclick="volverMenu()">VOLVER AL MENÚ</button>
+
+<script>
+let palabraArrastrada = null;
+
+// NIVELES (5)
+const niveles = {
+    1: [
+        {id:"jagua", emoji:"🐶", palabra:"Jagua"},
+        {id:"avati", emoji:"🌽", palabra:"Avati"},
+        {id:"guyra", emoji:"🐦", palabra:"Guyra"}
+    ],
+    2: [
+        {id:"kai", emoji:"🐒", palabra:"Ka'i"},
+        {id:"kure", emoji:"🐷", palabra:"Kure"},
+        {id:"jasy", emoji:"🌙", palabra:"Jasy"}
+    ],
+    3: [
+        {id:"kuarahy", emoji:"☀️", palabra:"Kuarahy"},
+        {id:"yva", emoji:"🍎", palabra:"Yva"},
+        {id:"mboi", emoji:"🐍", palabra:"Mbói"}
+    ],
+    4: [
+        {id:"karumbe", emoji:"🐢", palabra:"Karumbe"},
+        {id:"tague", emoji:"🐸", palabra:"Tague"},
+        {id:"jagua_karape", emoji:"🐕", palabra:"Jagua karape"}
+    ],
+    5: [
+        {id:"piky", emoji:"🐟", palabra:"Piky"},
+        {id:"angu'a", emoji:"🐁", palabra:"Angu'a"},
+        {id:"mbopi", emoji:"🦇", palabra:"Mbopi"}
+    ]
+};
+
+
+function iniciarNivel(num) {
+    document.getElementById("menu").style.display = "none";
+    document.getElementById("volverMenu").style.display = "block";
+
+    const contenedor = document.getElementById("contenedor");
+    contenedor.innerHTML = "";
+    contenedor.style.display = "flex";
+
+    const elementos = niveles[num];
+
+    // EMOJIS
+    elementos.forEach(e => {
+        const div = document.createElement("div");
+        div.className = "emoji";
+        div.id = e.id;
+        div.textContent = e.emoji;
+        contenedor.appendChild(div);
+    });
+
+    // PALABRAS
+    elementos.forEach(e => {
+        const div = document.createElement("div");
+        div.className = "palabra";
+        div.id = "p-" + e.id;
+        div.draggable = true;
+        div.textContent = e.palabra;
+        contenedor.appendChild(div);
+    });
+
+    activarEventos();
+}
+
+function activarEventos() {
+    const palabras = document.querySelectorAll(".palabra");
+    const emojis = document.querySelectorAll(".emoji");
+
+    palabras.forEach(p => {
+        p.addEventListener("dragstart", () => {
+            palabraArrastrada = p;
+            p.style.opacity = "0.5";
+        });
+        p.addEventListener("dragend", () => {
+            p.style.opacity = "1";
+        });
+    });
+
+    emojis.forEach(e => {
+        e.addEventListener("dragover", ev => ev.preventDefault());
+        e.addEventListener("drop", () => {
+            if (!palabraArrastrada) return;
+
+            const palabra = palabraArrastrada.id.replace("p-", "");
+            const emoji = e.id;
+
+            if (palabra === emoji) {
+                e.style.background = "#a6ff9e";
+                e.innerHTML += " ✔️";
+                palabraArrastrada.remove();
+                mostrarMensaje("¡Correcto! 🥳", "green");
+            } else {
+                mostrarMensaje("No coincide 😢", "red");
+            }
+
+            palabraArrastrada = null;
+        });
+    });
+}
+
+function mostrarMensaje(texto, color) {
+    const msg = document.getElementById("mensaje");
+    msg.textContent = texto;
+    msg.style.color = color;
+}
+
+function volverMenu() {
+    document.getElementById("menu").style.display = "block";
+    document.getElementById("contenedor").style.display = "none";
+    document.getElementById("volverMenu").style.display = "none";
+    document.getElementById("mensaje").textContent = "";
+}
+
+</script>
+
+</body>
+</html>
